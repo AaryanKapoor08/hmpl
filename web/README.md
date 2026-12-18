@@ -34,3 +34,4 @@ npm run build
 
 - With the OS set to reduce motion, the hero shows a still frame and the X-ray opens
   without the shot.
+- `?motion` (dev only) plays everything anyway.

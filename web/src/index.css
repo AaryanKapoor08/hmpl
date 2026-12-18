@@ -159,8 +159,8 @@
 
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
-  .grain::after, .jolt { animation: none; }
-  *, *::before, *::after {
+  :root:not(.force-motion) .grain::after, :root:not(.force-motion) .jolt { animation: none; }
+  :root:not(.force-motion) *, :root:not(.force-motion) *::before, :root:not(.force-motion) *::after {
     animation-duration: 0.01ms !important;
     transition-duration: 0.01ms !important;
   }
