@@ -110,7 +110,7 @@ export class T90Scene {
     const wide = this.W / this.H
     // The tank sits on the right on wide screens, the copy takes the left.
     this.ax = wide > 1.2 ? Math.min(0.72, 0.62 + (wide - 1.2) * 0.15) : 0.52
-    this.ay = wide < 0.8 ? 0.32 : 0.52
+    this.ay = wide < 0.8 ? 0.27 : 0.52
   }
 
   play() {
@@ -253,7 +253,7 @@ export class T90Scene {
     const wide = this.W / this.H > 1.2
     // Wide screens: fit the photo to the height and park the tank on the right,
     // leaving open dark ground on the left for the copy. Narrow screens: cover.
-    const base = wide ? (this.H / this.img.h) * 0.98 : Math.max(this.W / this.img.w, this.H / this.img.h)
+    const base = wide ? (this.H / this.img.h) * 0.98 : (this.W / this.img.w) * 1.55
     const cover = base * zoom
     const dw = this.img.w * cover
     const dh = this.img.h * cover
@@ -262,7 +262,7 @@ export class T90Scene {
     let ox = this.W * this.ax - fx * dw
     let oy = this.H * this.ay - fy * dh
     if (!wide) ox = Math.min(0, Math.max(this.W - dw, ox))
-    oy = Math.min(0, Math.max(this.H - dh, oy))
+    if (dh >= this.H) oy = Math.min(0, Math.max(this.H - dh, oy))
     const s = this.shake * this.shake * 22 * this.dpr
     ox += Math.sin(this.t * 91) * s + Math.sin(this.t * 37) * s * 0.6
     oy += Math.cos(this.t * 77) * s * 0.8
@@ -278,6 +278,21 @@ export class T90Scene {
     c.fillRect(0, 0, W, H)
     const p = this.place()
     c.drawImage(this.img.c, p.ox, p.oy, p.dw, p.dh)
+    if (p.oy + p.dh < H) {
+      // portrait screens: the photo sits at the top and fades into the ground below
+      const e = c.createLinearGradient(0, p.oy + p.dh * 0.7, 0, p.oy + p.dh)
+      e.addColorStop(0, 'rgba(11,12,9,0)')
+      e.addColorStop(1, '#0b0c09')
+      c.fillStyle = e
+      c.fillRect(0, p.oy + p.dh * 0.7, W, p.dh * 0.3 + 2)
+    }
+    if (p.oy > 0) {
+      const e = c.createLinearGradient(0, p.oy, 0, p.oy + p.dh * 0.25)
+      e.addColorStop(0, '#0b0c09')
+      e.addColorStop(1, 'rgba(11,12,9,0)')
+      c.fillStyle = e
+      c.fillRect(0, p.oy - 2, W, p.dh * 0.25 + 2)
+    }
     if (p.ox > 0) {
       const e = c.createLinearGradient(p.ox, 0, p.ox + p.dw * 0.3, 0)
       e.addColorStop(0, '#0b0c09')

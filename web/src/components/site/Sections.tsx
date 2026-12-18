@@ -146,7 +146,7 @@ export function Platforms() {
               <TabsTrigger
                 key={x.id}
                 value={x.id}
-                className="relative h-auto flex-col items-start rounded-none border-0 bg-hull px-5 py-4 text-left data-[state=active]:bg-bone data-[state=active]:text-ink data-[state=active]:shadow-none"
+                className="relative h-auto flex-col items-start rounded-none border-0 bg-hull px-5 py-4 text-left data-[state=active]:bg-bone data-[state=active]:text-ink data-[state=active]:shadow-none dark:data-[state=active]:border-transparent dark:data-[state=active]:bg-bone dark:data-[state=active]:text-ink"
               >
                 <span className="font-wide text-xl">{x.name}</span>
                 <span className="label mt-1 opacity-60">{x.service}</span>
@@ -207,7 +207,7 @@ export function Footage() {
       <div className="absolute inset-0 bg-[linear-gradient(0deg,#0b0c09,rgba(11,12,9,.15)_55%),linear-gradient(180deg,rgba(11,12,9,.85),transparent_22%)]" />
       <Wrap className="relative pb-10">
         <p className="label mb-4 text-sand">Live fire</p>
-        <p className="font-wide worn text-[clamp(44px,9.5vw,170px)] leading-[0.86] text-bone">
+        <p className="font-wide worn text-[clamp(40px,7.2vw,128px)] leading-[0.88] text-bone">
           Made for the
           <br />
           moment it fires

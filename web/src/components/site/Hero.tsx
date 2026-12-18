@@ -76,7 +76,7 @@ export function Hero() {
   }
 
   return (
-    <section ref={section} id="top" className="relative isolate flex h-svh min-h-[680px] flex-col overflow-hidden bg-ink">
+    <section ref={section} id="top" className="relative isolate flex min-h-svh flex-col overflow-hidden bg-ink md:h-svh md:min-h-[680px]">
       <canvas
         ref={canvas}
         aria-hidden="true"
@@ -101,7 +101,7 @@ export function Hero() {
         </div>
       </div>
 
-      <div className="mx-auto flex w-full max-w-[1400px] flex-1 flex-col justify-end px-6 pb-10 md:px-10">
+      <div className="mx-auto flex w-full max-w-[1400px] flex-1 flex-col justify-end px-6 pt-[46svh] pb-10 md:px-10 md:pt-28">
         <div className="max-w-[920px]">
           <p className="label mb-6 flex flex-wrap items-center gap-x-4 gap-y-2 text-sand">
             <span className="bg-bone px-2 py-1 text-ink">Est. 65+ years</span>
