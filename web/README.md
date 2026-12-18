@@ -14,9 +14,9 @@ npm run build
   loop cut from a Russian MoD clip, CC BY 4.0). `Hero.tsx` knocks the headline about
   on each shot. Cut points: driving at camera 0-2.6 s, turret traverse, shots at 5.3 s
   and 7.47 s.
-- `XRay.tsx` - "Inside the T-90": a side photo of a T-90M turns to an X-ray from the
-  point of impact, with modules, spall cone and the running gear we make picked out.
-  The X-ray image is built from the photo by a script (silhouette traced by hand).
+- `TankTech.tsx` - "The T-90 up close": a side photo of a T-90M marked up like a works
+  drawing, with numbered points for the gun, autoloader, armour, sights, engine and the
+  running gear we make. It steps through on its own until someone picks a point.
 - `src/cinematic/` - particle effects for click blasts and synthesised sound (off by
   default).
 - `src/components/site/` - page sections. `Blast.tsx` sets off a small charge on every
@@ -32,6 +32,6 @@ npm run build
 
 ## Review helpers (dev)
 
-- With the OS set to reduce motion, the hero shows a still frame and the X-ray opens
-  without the shot.
+- With the OS set to reduce motion, the hero shows a still frame and the T-90 points stop
+  stepping on their own.
 - `?motion` (dev only) plays everything anyway.

@@ -4,7 +4,7 @@ import { cn } from '@/lib/utils'
 
 const LINKS = [
   ['#works', 'The works'],
-  ['#xray', 'Inside the T-90'],
+  ['#tank', 'The T-90'],
   ['#platforms', 'Platforms'],
   ['#products', 'Parts'],
   ['#process', 'Tenders & export'],

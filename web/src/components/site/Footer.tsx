@@ -43,7 +43,7 @@ export function Footer() {
             <ul className="mt-3 grid gap-1.5">
               {[
                 ['#works', 'The works'],
-                ['#xray', 'Inside the T-90'],
+                ['#tank', 'The T-90 up close'],
                 ['#platforms', 'Platforms'],
                 ['#products', 'Parts'],
                 ['#process', 'Tenders and export'],
