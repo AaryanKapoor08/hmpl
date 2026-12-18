@@ -1,0 +1,79 @@
+{
+  "t90-parade-2025": {
+    "file": "t90-parade-2025.jpg",
+    "title": "Bhishma T-90 Tank - Indian Republic day Parade Rehearsal 2025.jpg",
+    "source": "https://commons.wikimedia.org/wiki/File:Bhishma_T-90_Tank_-_Indian_Republic_day_Parade_Rehearsal_2025.jpg",
+    "artist": "Government of India",
+    "license": "GODL-India"
+  },
+  "t90-cropped": {
+    "file": "t90-cropped.jpg",
+    "title": "T-90 Bhisma cropped.jpg",
+    "source": "https://commons.wikimedia.org/wiki/File:T-90_Bhisma_cropped.jpg",
+    "artist": "T-90_Bhisma.jpg: cell105 (flickr user)",
+    "license": "CC BY 3.0"
+  },
+  "t90-field": {
+    "file": "t90-field.jpg",
+    "title": "Indian Army T-90.jpg",
+    "source": "https://commons.wikimedia.org/wiki/File:Indian_Army_T-90.jpg",
+    "artist": "cell105",
+    "license": "CC BY 2.0"
+  },
+  "t90-yudh": {
+    "file": "t90-yudh.jpg",
+    "title": "Yudh Abhyas-09 T-90.JPG",
+    "source": "https://commons.wikimedia.org/wiki/File:Yudh_Abhyas-09_T-90.JPG",
+    "artist": "Fred W. Baker III",
+    "license": "Public domain"
+  },
+  "t90-rajpath-2021": {
+    "file": "t90-rajpath-2021.jpg",
+    "title": "Main Battle Tank of the Indian Army, T-90 Bhishma passes through the Rajpath, at the 72nd Republic Day Celebrations, in New Delhi on January 26, 2021.jpg",
+    "source": "https://commons.wikimedia.org/wiki/File:Main_Battle_Tank_of_the_Indian_Army,_T-90_Bhishma_passes_through_the_Rajpath,_at_the_72nd_Republic_Day_Celebrations,_in_New_Delhi_on_January_26,_2021.jpg",
+    "artist": "Press Information Bureau, Government of India",
+    "license": "GODL-India"
+  },
+  "is2-roadwheel": {
+    "file": "is2-roadwheel.jpg",
+    "title": "Road wheel, right, IS-2, AHM, 2024-04-28.jpg",
+    "source": "https://commons.wikimedia.org/wiki/File:Road_wheel,_right,_IS-2,_AHM,_2024-04-28.jpg",
+    "artist": "Joshbaumgartner",
+    "license": "CC BY-SA 4.0"
+  },
+  "is2-mantlet": {
+    "file": "is2-mantlet.jpg",
+    "title": "Mantlet front-right, IS-2, AHM, 2024-04-28.jpg",
+    "source": "https://commons.wikimedia.org/wiki/File:Mantlet_front-right,_IS-2,_AHM,_2024-04-28.jpg",
+    "artist": "Joshbaumgartner",
+    "license": "CC BY-SA 4.0"
+  },
+  "arjun-field": {
+    "file": "arjun-field.jpg",
+    "title": "Arjun MK1A field trials.jpg",
+    "source": "https://commons.wikimedia.org/wiki/File:Arjun_MK1A_field_trials.jpg",
+    "artist": "w:Defence Research and Development Organisation",
+    "license": "GODL-India"
+  },
+  "t72-bmp2": {
+    "file": "t72-bmp2.jpg",
+    "title": "Indian T-72 BMP-2.jpg",
+    "source": "https://commons.wikimedia.org/wiki/File:Indian_T-72_BMP-2.jpg",
+    "artist": "Indian Army",
+    "license": "Indian Army"
+  },
+  "bmp2": {
+    "file": "bmp2.jpg",
+    "title": "Indian Army BMP-2.jpg",
+    "source": "https://commons.wikimedia.org/wiki/File:Indian_Army_BMP-2.jpg",
+    "artist": "",
+    "license": "CC BY 2.0"
+  },
+  "vid-t72-firing": {
+    "file": "vid-t72-firing.webm",
+    "title": "Russian T-72AV firing at Lyaur Training Ground (2021-04-12).webm",
+    "source": "https://commons.wikimedia.org/wiki/File:Russian_T-72AV_firing_at_Lyaur_Training_Ground_(2021-04-12).webm",
+    "artist": "Ministry of Defence of the Russian Federation",
+    "license": "CC BY 4.0"
+  }
+}

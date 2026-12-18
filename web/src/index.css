@@ -1,0 +1,167 @@
+@import 'tailwindcss';
+
+/*
+ * HMPL: a tank parts works, not a tech startup.
+ * Gun-blued black, Soviet 4BO green, bone paint, and one accent taken from the
+ * radium paint on old Soviet instrument dials. Orange is reserved for heat.
+ */
+
+@custom-variant dark (&:is(.dark *));
+
+@theme {
+  --font-display: 'Archivo Variable', 'Arial Narrow', sans-serif;
+  --font-sans: 'Archivo Variable', system-ui, sans-serif;
+  --font-mono: 'Martian Mono', ui-monospace, monospace;
+
+  --color-ink: #0b0c09;
+  --color-hull: #12140f;
+  --color-hull-2: #1a1d15;
+  --color-armour: #2e3520; /* 4BO, in shadow */
+  --color-armour-2: #4a5530; /* 4BO */
+  --color-bone: #e6e0cc;
+  --color-sand: #b8a77c;
+  --color-steel: #7f8274;
+  --color-radium: #c2d66a;
+  --color-heat: #e2682a;
+
+  /* shadcn tokens mapped onto the palette */
+  --color-background: var(--color-ink);
+  --color-foreground: var(--color-bone);
+  --color-card: var(--color-hull);
+  --color-card-foreground: var(--color-bone);
+  --color-popover: var(--color-hull-2);
+  --color-popover-foreground: var(--color-bone);
+  --color-primary: var(--color-bone);
+  --color-primary-foreground: var(--color-ink);
+  --color-secondary: var(--color-armour);
+  --color-secondary-foreground: var(--color-bone);
+  --color-muted: var(--color-hull-2);
+  --color-muted-foreground: #9a9a8a;
+  --color-accent: var(--color-armour);
+  --color-accent-foreground: var(--color-bone);
+  --color-destructive: var(--color-heat);
+  --color-border: rgb(230 224 204 / 0.14);
+  --color-input: rgb(230 224 204 / 0.18);
+  --color-ring: var(--color-radium);
+
+  --radius: 2px;
+  --radius-sm: 1px;
+  --radius-md: 2px;
+  --radius-lg: 2px;
+  --radius-xl: 3px;
+}
+
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+  }
+  html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 72px;
+    color-scheme: dark;
+  }
+  body {
+    overflow-x: clip;
+    @apply bg-background text-foreground font-sans antialiased;
+  }
+  ::selection {
+    background: var(--color-radium);
+    color: var(--color-ink);
+  }
+}
+
+/* -------------------------------------------------------------- utilities */
+
+/* Heavy expanded grotesk for headlines, the way vehicle and crate markings are set. */
+@utility font-wide {
+  font-family: var(--font-display);
+  font-variation-settings: 'wdth' 125;
+  font-weight: 800;
+  letter-spacing: -0.01em;
+  text-transform: uppercase;
+}
+
+@utility font-narrow {
+  font-family: var(--font-display);
+  font-variation-settings: 'wdth' 72;
+}
+
+@utility label {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  line-height: 1.4;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+/* Worn paint: speckle holes knocked out of the lettering. */
+@utility worn {
+  -webkit-mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='300' height='300'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' seed='7'/%3E%3CfeColorMatrix values='0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 -22 16.2'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='300' height='300'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' seed='7'/%3E%3CfeColorMatrix values='0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 -22 16.2'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  -webkit-mask-size: 300px 300px;
+  mask-size: 300px 300px;
+}
+
+/* Painted steel: a faint mottled texture for panels. */
+@utility steel {
+  background-image:
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='240'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.7' numOctaves='3' seed='3'/%3E%3CfeColorMatrix values='0 0 0 0 1  0 0 0 0 1  0 0 0 0 0.9  0 0 0 0.05 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E"),
+    linear-gradient(170deg, var(--color-hull-2), var(--color-hull));
+}
+
+/* 4BO-painted armour plate. */
+@utility armour-plate {
+  background-image:
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='240'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.65' numOctaves='3' seed='11'/%3E%3CfeColorMatrix values='0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 0.35 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E"),
+    radial-gradient(ellipse at 20% 0%, #56623a, transparent 60%),
+    linear-gradient(170deg, var(--color-armour-2), var(--color-armour));
+}
+
+@utility hazard {
+  background: repeating-linear-gradient(-45deg, var(--color-heat) 0 14px, var(--color-ink) 14px 28px);
+}
+
+/* Film grain over the whole page, fixed so it does not scroll. */
+.grain::after {
+  content: '';
+  position: fixed;
+  inset: -50%;
+  z-index: 60;
+  pointer-events: none;
+  opacity: 0.06;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='200'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  animation: grain 0.6s steps(4) infinite;
+}
+
+@keyframes grain {
+  0% { transform: translate(0, 0); }
+  25% { transform: translate(-3%, 2%); }
+  50% { transform: translate(2%, -3%); }
+  75% { transform: translate(-2%, -1%); }
+}
+
+/* Screen shake from the gun and from click blasts. */
+@keyframes jolt {
+  0% { transform: translate(0, 0); }
+  15% { transform: translate(-6px, 3px); }
+  30% { transform: translate(5px, -4px); }
+  45% { transform: translate(-3px, 2px); }
+  60% { transform: translate(2px, -1px); }
+  100% { transform: translate(0, 0); }
+}
+.jolt {
+  animation: jolt 0.35s cubic-bezier(0.2, 0.8, 0.3, 1);
+}
+
+@keyframes ticker {
+  to { transform: translateX(-50%); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  .grain::after, .jolt { animation: none; }
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+}
