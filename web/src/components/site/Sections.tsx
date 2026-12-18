@@ -211,7 +211,7 @@ export function Platforms() {
 export function Footage() {
   return (
     <section className="relative flex h-[88vh] min-h-[520px] items-end overflow-hidden bg-black">
-      <video src="/media/vid-t72-firing.webm" autoPlay muted loop playsInline preload="metadata" poster="/media/t90-yudh.jpg" className="absolute inset-0 size-full object-cover contrast-[1.15] saturate-[.55] sepia-[.3]" />
+      <video src="media/vid-t72-firing.webm" autoPlay muted loop playsInline preload="metadata" poster="media/t90-yudh.jpg" className="absolute inset-0 size-full object-cover contrast-[1.15] saturate-[.55] sepia-[.3]" />
       <div className="absolute inset-0 bg-[linear-gradient(0deg,#0b0c09,rgba(11,12,9,.15)_55%),linear-gradient(180deg,rgba(11,12,9,.85),transparent_22%)]" />
       <Wrap className="relative pb-10">
         <p className="label mb-4 text-sand">Live fire</p>
@@ -292,12 +292,12 @@ export function Products() {
 /* ------------------------------------------------------------ field prints */
 
 const PRINTS = [
-  { src: '/media/t90-parade-2025.jpg', cap: 'T-90 Bhishma, Republic Day rehearsal', cls: 'top-6 left-[4%] -rotate-6' },
-  { src: '/media/t72-bmp2.jpg', cap: 'T-72 Ajeya and BMP-2', cls: 'top-24 left-[28%] rotate-3' },
-  { src: '/media/arjun-field.jpg', cap: 'Arjun Mk1A, field trials', cls: 'top-4 left-[52%] -rotate-2' },
-  { src: '/media/t90-yudh.jpg', cap: 'T-90s on the range', cls: 'top-36 right-[4%] rotate-6' },
-  { src: '/media/bmp2.jpg', cap: 'BMP-2 Sarath', cls: 'top-56 left-[14%] rotate-[8deg]' },
-  { src: '/media/t90-rajpath-2021.jpg', cap: 'T-90 column, Rajpath', cls: 'top-64 left-[44%] -rotate-[5deg]' },
+  { src: 'media/t90-parade-2025.jpg', cap: 'T-90 Bhishma, Republic Day rehearsal', cls: 'top-6 left-[4%] -rotate-6' },
+  { src: 'media/t72-bmp2.jpg', cap: 'T-72 Ajeya and BMP-2', cls: 'top-24 left-[28%] rotate-3' },
+  { src: 'media/arjun-field.jpg', cap: 'Arjun Mk1A, field trials', cls: 'top-4 left-[52%] -rotate-2' },
+  { src: 'media/t90-yudh.jpg', cap: 'T-90s on the range', cls: 'top-36 right-[4%] rotate-6' },
+  { src: 'media/bmp2.jpg', cap: 'BMP-2 Sarath', cls: 'top-56 left-[14%] rotate-[8deg]' },
+  { src: 'media/t90-rajpath-2021.jpg', cap: 'T-90 column, Rajpath', cls: 'top-64 left-[44%] -rotate-[5deg]' },
 ]
 
 export function FieldPrints() {

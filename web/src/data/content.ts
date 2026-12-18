@@ -33,7 +33,7 @@ export const platforms: Platform[] = [
     name: 'T-90S',
     service: 'Bhishma',
     role: 'Main battle tank',
-    img: '/media/t90-field.jpg',
+    img: 'media/t90-field.jpg',
     imgPos: '50% 60%',
     focus: true,
     specs: [
@@ -50,7 +50,7 @@ export const platforms: Platform[] = [
     name: 'T-72M1',
     service: 'Ajeya',
     role: 'Main battle tank',
-    img: '/media/t72-bmp2.jpg',
+    img: 'media/t72-bmp2.jpg',
     imgPos: '30% 60%',
     focus: true,
     specs: [
@@ -67,7 +67,7 @@ export const platforms: Platform[] = [
     name: 'Arjun Mk1A',
     service: 'Arjun',
     role: 'Main battle tank',
-    img: '/media/arjun-field.jpg',
+    img: 'media/arjun-field.jpg',
     imgPos: '50% 55%',
     specs: [
       ['Combat weight', '68 t'],
@@ -83,7 +83,7 @@ export const platforms: Platform[] = [
     name: 'BMP-2',
     service: 'Sarath',
     role: 'Infantry fighting vehicle',
-    img: '/media/bmp2.jpg',
+    img: 'media/bmp2.jpg',
     imgPos: '50% 60%',
     specs: [
       ['Combat weight', '14 t'],
@@ -109,13 +109,13 @@ export type Product = {
 /* PLACEHOLDER catalogue: representative parts and materials, to be replaced with
  * the real list. Grades are common Indian / EN designations for this kind of work. */
 export const products: Product[] = [
-  { code: 'TRK-01', name: 'Track link / shoe', material: 'High-manganese cast steel', grade: 'IS 276 Gr. 1', process: 'Sand cast, water toughened', platforms: ['t72', 't90', 'bmp2'], img: '/media/is2-roadwheel.jpg' },
+  { code: 'TRK-01', name: 'Track link / shoe', material: 'High-manganese cast steel', grade: 'IS 276 Gr. 1', process: 'Sand cast, water toughened', platforms: ['t72', 't90', 'bmp2'], img: 'media/is2-roadwheel.jpg' },
   { code: 'TRK-02', name: 'Track pin', material: 'Alloy steel', grade: 'EN19 / 42CrMo4', process: 'Forged, induction hardened, ground', platforms: ['t72', 't90'] },
   { code: 'RUN-01', name: 'Road wheel hub', material: 'Aluminium alloy', grade: 'AA 2014', process: 'Closed-die forged, machined', platforms: ['t72', 't90', 'bmp2'] },
   { code: 'RUN-02', name: 'Drive sprocket ring', material: 'Alloy cast steel', grade: 'IS 4899', process: 'Cast, flame hardened teeth', platforms: ['t72', 't90'] },
   { code: 'RUN-03', name: 'Idler wheel', material: 'Cast steel', grade: 'IS 1030 Gr. 280-520W', process: 'Cast, machined, balanced', platforms: ['t72', 't90'] },
   { code: 'SUS-01', name: 'Torsion bar', material: 'Spring steel', grade: 'EN45A / 60Si7', process: 'Forged, shot peened, preset', platforms: ['t72', 't90', 'bmp2'] },
-  { code: 'HUL-01', name: 'Hatch and hull fittings', material: 'Armour steel plate', grade: 'RHA to drawing', process: 'Profile cut, machined, welded', platforms: ['t72', 't90', 'arjun'], img: '/media/is2-mantlet.jpg' },
+  { code: 'HUL-01', name: 'Hatch and hull fittings', material: 'Armour steel plate', grade: 'RHA to drawing', process: 'Profile cut, machined, welded', platforms: ['t72', 't90', 'arjun'], img: 'media/is2-mantlet.jpg' },
   { code: 'BRG-01', name: 'Bushes and thrust washers', material: 'Bronze', grade: 'PB2 / AB2', process: 'Centrifugal cast, machined', platforms: ['t72', 't90', 'bmp2', 'arjun'] },
   { code: 'FRG-01', name: 'Shafts and precision forgings', material: 'Alloy steel', grade: 'EN24 / EN8', process: 'Forged, heat treated, CNC machined', platforms: ['t72', 't90', 'arjun', 'bmp2'] },
 ]

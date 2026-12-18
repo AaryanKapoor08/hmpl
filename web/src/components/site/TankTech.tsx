@@ -141,7 +141,7 @@ export function TankTech() {
       <div className="mx-auto max-w-[1400px] px-6 md:px-10">
         <div ref={stage} className="relative isolate aspect-[1440/520] w-full overflow-hidden border border-border" data-no-blast>
           <img
-            src="/media/t90m-side.jpg"
+            src="media/t90m-side.jpg"
             alt="T-90M tank seen from the side, with numbered points on its main features"
             className="absolute inset-0 size-full brightness-[.72] contrast-[1.1] saturate-[.5] sepia-[.25]"
           />

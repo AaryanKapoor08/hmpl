@@ -78,12 +78,12 @@ export function Hero() {
         loop
         playsInline
         preload="auto"
-        poster="/media/hero-t90.jpg"
+        poster="media/hero-t90.jpg"
         aria-hidden="true"
         className="absolute top-0 right-0 -z-20 h-[58svh] w-full object-cover brightness-[.78] contrast-[1.12] saturate-[.55] sepia-[.32] md:h-full md:object-[65%_center]"
       >
-        <source src="/media/hero-t90.webm" type="video/webm" />
-        <source src="/media/hero-t90.mp4" type="video/mp4" />
+        <source src="media/hero-t90.webm" type="video/webm" />
+        <source src="media/hero-t90.mp4" type="video/mp4" />
       </video>
       {/* the footage fades into the ground on the left, where the copy sits */}
       <div className="pointer-events-none absolute inset-0 -z-10 bg-[linear-gradient(0deg,#0b0c09_0%,#0b0c09_42%,rgba(11,12,9,0)_68%),linear-gradient(180deg,rgba(11,12,9,.75)_0%,rgba(11,12,9,0)_16%)] md:bg-[linear-gradient(90deg,#0b0c09_0%,#0b0c09_28%,rgba(11,12,9,.6)_48%,rgba(11,12,9,0)_68%),linear-gradient(0deg,#0b0c09_0%,rgba(11,12,9,0)_30%),linear-gradient(180deg,rgba(11,12,9,.7)_0%,rgba(11,12,9,0)_18%)]" />

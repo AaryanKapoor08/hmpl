@@ -10,7 +10,7 @@ type Credit = { file: string; title: string; source: string; artist: string; lic
 export function Footer() {
   const [credits, setCredits] = useState<Credit[]>([])
   useEffect(() => {
-    fetch('/media/credits.json')
+    fetch('media/credits.json')
       .then((r) => r.json())
       .then((c: Record<string, Credit>) => setCredits(Object.values(c)))
       .catch(() => {})

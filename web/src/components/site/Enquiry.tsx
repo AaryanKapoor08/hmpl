@@ -81,9 +81,13 @@ export function Enquiry() {
     }
     const now = new Date()
     const id = `ENQ-${now.getFullYear()}${String(now.getMonth() + 1).padStart(2, '0')}${String(now.getDate()).padStart(2, '0')}-${Math.random().toString(36).slice(2, 6).toUpperCase()}`
-    const all = JSON.parse(localStorage.getItem(STORE) || '[]')
-    all.push({ id, at: now.toISOString(), ...f, platform: f.platform === 'none' ? '' : f.platform, drawing: drawing || null })
-    localStorage.setItem(STORE, JSON.stringify(all))
+    try {
+      const all = JSON.parse(localStorage.getItem(STORE) || '[]')
+      all.push({ id, at: now.toISOString(), ...f, platform: f.platform === 'none' ? '' : f.platform, drawing: drawing || null })
+      localStorage.setItem(STORE, JSON.stringify(all))
+    } catch {
+      // storage can be unavailable (private mode, sandboxed previews); the reference still shows
+    }
     setRef(id)
     setF(EMPTY)
     setDrawing('')
