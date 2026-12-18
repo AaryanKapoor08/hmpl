@@ -86,12 +86,12 @@
   font-variation-settings: 'wdth' 72;
 }
 
+/* Small print: plain, sentence case, the way a works drawing's title block reads. */
 @utility label {
-  font-family: var(--font-mono);
-  font-size: 11px;
+  font-family: var(--font-sans);
+  font-size: 13px;
+  font-weight: 600;
   line-height: 1.4;
-  letter-spacing: 0.06em;
-  text-transform: uppercase;
 }
 
 /* Worn paint: speckle holes knocked out of the lettering. */

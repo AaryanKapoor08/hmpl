@@ -10,14 +10,19 @@ npm run build
 
 ## Where things live
 
-- `src/cinematic/` - the hero "video". It is not a video file: one T-90 photograph,
-  graded and slowly drifting, with the gun firing every few seconds (muzzle jet, blast
-  cloud, ground dust, recoil, shake, tracer) drawn on a canvas (`t90.ts`, effects in
-  `particles.ts`, synthesised sound in `sound.ts`, off by default).
+- Hero - real footage of a T-90A on the range (`public/media/hero-t90.*`, an 8.6 s
+  loop cut from a Russian MoD clip, CC BY 4.0). `Hero.tsx` knocks the headline about
+  on each shot. Cut points: driving at camera 0-2.6 s, turret traverse, shots at 5.3 s
+  and 7.47 s.
+- `XRay.tsx` - "Inside the T-90": a side photo of a T-90M turns to an X-ray from the
+  point of impact, with modules, spall cone and the running gear we make picked out.
+  The X-ray image is built from the photo by a script (silhouette traced by hand).
+- `src/cinematic/` - particle effects for click blasts and synthesised sound (off by
+  default).
 - `src/components/site/` - page sections. `Blast.tsx` sets off a small charge on every
   click; `ShatterText.tsx` is the headline that gets blown apart.
 - `src/components/ui/` - shadcn/ui components, plus Aceternity UI's file upload,
-  draggable cards and split-flap board, restyled to the site palette.
+  and draggable cards, restyled to the site palette.
 - `src/data/content.ts` - all copy, platforms and the product catalogue. Items marked
   PLACEHOLDER need the real details.
 - `src/components/Enquiry.tsx` - enquiry form. For now it stores submissions in
@@ -27,5 +32,5 @@ npm run build
 
 ## Review helpers (dev)
 
-- `?t=2.45` freezes the hero scene at that second (the first shot is at 2.4 s).
-- `?motion` plays the cinematic even when the OS asks for reduced motion.
+- With the OS set to reduce motion, the hero shows a still frame and the X-ray opens
+  without the shot.

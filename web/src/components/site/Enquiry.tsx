@@ -92,11 +92,11 @@ export function Enquiry() {
 
   const field = (k: keyof Form, label: string, props: React.ComponentProps<'input'> = {}) => (
     <div className="grid gap-2">
-      <Label htmlFor={`f-${k}`} className="label text-sand">
+      <Label htmlFor={`f-${k}`} className="text-[14px] font-medium text-bone/85">
         {label}
       </Label>
       <Input id={`f-${k}`} value={f[k]} onChange={(e) => set(k, e.target.value)} aria-invalid={!!errors[k]} className={inputCls} {...props} />
-      {errors[k] && <p className="label normal-case text-heat">{errors[k]}</p>}
+      {errors[k] && <p className="text-sm text-heat">{errors[k]}</p>}
     </div>
   )
 
@@ -110,10 +110,10 @@ export function Enquiry() {
         <div className="grid items-start gap-10 lg:grid-cols-[1.6fr_1fr]">
           {ref ? (
             <div className="steel relative border border-bone/30 p-10">
-              <p className="label text-sand">Enquiry logged</p>
+              <p className="text-[14px] font-medium text-bone/85">Enquiry logged</p>
               <p className="font-wide mt-3 text-[clamp(28px,4vw,48px)] text-bone">{ref}</p>
               <p className="mt-4 max-w-[480px] text-bone/70">Quote this reference in any follow-up. We reply with a quotation, or with questions about the drawing.</p>
-              <Button variant="outline" className="mt-8 h-11 rounded-none font-mono text-[11px] tracking-wider uppercase" onClick={() => setRef(null)}>
+              <Button variant="outline" className="mt-8 h-11 rounded-none text-[15px] font-semibold" onClick={() => setRef(null)}>
                 Send another
               </Button>
               <Stamp className="absolute top-6 right-6" no="01" />
@@ -121,7 +121,7 @@ export function Enquiry() {
           ) : (
             <form key={formKey} onSubmit={submit} noValidate className="grid gap-10">
               <fieldset className="grid gap-4">
-                <legend className="label mb-4 w-full border-b border-border pb-3 text-steel">01 · Enquiry type</legend>
+                <legend className="mb-4 w-full border-b border-border pb-3 text-lg font-semibold text-bone">What kind of order is it?</legend>
                 <div role="radiogroup" className="grid grid-cols-1 gap-px bg-border sm:grid-cols-3">
                   {[
                     ['tender', 'Defence tender'],
@@ -143,10 +143,10 @@ export function Enquiry() {
               </fieldset>
 
               <fieldset className="grid gap-5">
-                <legend className="label mb-4 w-full border-b border-border pb-3 text-steel">02 · Requirement</legend>
+                <legend className="mb-4 w-full border-b border-border pb-3 text-lg font-semibold text-bone">The part</legend>
                 <div className="grid gap-5 sm:grid-cols-2">
                   <div className="grid gap-2">
-                    <Label className="label text-sand">Platform</Label>
+                    <Label className="text-[14px] font-medium text-bone/85">Platform</Label>
                     <Select value={f.platform} onValueChange={(v) => set('platform', v)}>
                       <SelectTrigger className={cn(inputCls, 'w-full')}>
                         <SelectValue />
@@ -170,7 +170,7 @@ export function Enquiry() {
                 </div>
                 <div className="grid gap-5 sm:grid-cols-2">
                   <div className="grid gap-2">
-                    <Label htmlFor="f-quantity" className="label text-sand">
+                    <Label htmlFor="f-quantity" className="text-[14px] font-medium text-bone/85">
                       Quantity
                     </Label>
                     <div className="grid grid-cols-[1fr_110px]">
@@ -187,7 +187,7 @@ export function Enquiry() {
                         </SelectContent>
                       </Select>
                     </div>
-                    {errors.quantity && <p className="label normal-case text-heat">{errors.quantity}</p>}
+                    {errors.quantity && <p className="text-sm text-heat">{errors.quantity}</p>}
                   </div>
                   {field('location', 'Delivery location', { placeholder: 'City, state or country' })}
                 </div>
@@ -197,7 +197,7 @@ export function Enquiry() {
               </fieldset>
 
               <fieldset className="grid gap-5">
-                <legend className="label mb-4 w-full border-b border-border pb-3 text-steel">03 · Contact</legend>
+                <legend className="mb-4 w-full border-b border-border pb-3 text-lg font-semibold text-bone">Who to reply to</legend>
                 <div className="grid gap-5 sm:grid-cols-2">
                   {field('name', 'Name', { autoComplete: 'name' })}
                   {field('company', 'Company or department', { autoComplete: 'organization' })}
@@ -207,7 +207,7 @@ export function Enquiry() {
                   {field('phone', 'Phone', { type: 'tel', autoComplete: 'tel' })}
                 </div>
                 <div className="grid gap-2">
-                  <Label htmlFor="f-message" className="label text-sand">
+                  <Label htmlFor="f-message" className="text-[14px] font-medium text-bone/85">
                     Notes
                   </Label>
                   <Textarea id="f-message" rows={4} value={f.message} onChange={(e) => set('message', e.target.value)} placeholder="Inspection needs, delivery schedule, anything else" className={cn(inputCls, 'h-auto min-h-28')} />
@@ -215,35 +215,31 @@ export function Enquiry() {
               </fieldset>
 
               <div>
-                <Button type="submit" size="lg" className="h-14 rounded-none px-10 font-mono text-xs tracking-wider uppercase">
+                <Button type="submit" size="lg" className="h-13 rounded-none px-9 text-[16px] font-semibold">
                   Submit enquiry
                 </Button>
               </div>
             </form>
           )}
 
-          <aside id="contact" className="grid gap-4 lg:sticky lg:top-24">
-            <div className="steel relative border border-border p-8">
-              <p className="label text-steel">Contact the works</p>
-              <dl className="mt-6 grid gap-5">
-                {(
-                  [
-                    ['Phone', company.phone],
-                    ['Email', company.email],
-                    ['Works', company.address.join(', ')],
-                    ['Hours', company.hours],
-                  ] as const
-                ).map(([k, v]) => (
-                  <div key={k}>
-                    <dt className="label text-sand">{k}</dt>
-                    <dd className="mt-1 text-bone">{v}</dd>
-                  </div>
-                ))}
-              </dl>
-            </div>
-            <figure className="relative h-56 overflow-hidden border border-border">
-              <img src="/media/t90-yudh.jpg" alt="T-90 tanks moving across open ground" loading="lazy" className="size-full object-cover saturate-[.6] sepia-[.2]" />
-            </figure>
+          <aside id="contact" className="border-t border-border pt-6 text-[15px] leading-relaxed text-bone/80 lg:sticky lg:top-24 lg:border-t-0 lg:border-l lg:pt-0 lg:pl-10">
+            <h3 className="text-lg font-semibold text-bone">Rather talk to someone?</h3>
+            <p className="mt-2">Call the works or write to us. Tender papers can also go by post to the address below.</p>
+            <p className="mt-6">
+              <a href={`tel:${company.phone.replace(/\s/g, '')}`} className="text-xl font-semibold text-bone hover:text-sand">
+                {company.phone}
+              </a>
+              <br />
+              <a href={`mailto:${company.email}`} className="text-bone underline decoration-bone/30 underline-offset-4 hover:decoration-bone">
+                {company.email}
+              </a>
+            </p>
+            <address className="mt-6 not-italic">
+              {company.name}
+              <br />
+              {company.address.join(', ')}
+            </address>
+            <p className="mt-4 text-bone/60">{company.hours}</p>
           </aside>
         </div>
       </Wrap>

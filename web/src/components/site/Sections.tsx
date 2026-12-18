@@ -3,7 +3,6 @@ import { ArrowUpRight } from 'lucide-react'
 import { capabilities, platforms, process, products } from '@/data/content'
 import { Button } from '@/components/ui/button'
 import { Tabs, TabsList, TabsTrigger } from '@/components/ui/tabs'
-import { TextFlippingBoard } from '@/components/ui/text-flipping-board'
 import { DraggableCardBody, DraggableCardContainer } from '@/components/ui/draggable-card'
 import { cn } from '@/lib/utils'
 
@@ -16,10 +15,9 @@ export function Wrap({ className, children }: { className?: string; children: Re
 export function SectionHead({ num, kicker, title, children, className }: { num: string; kicker: string; title: React.ReactNode; children?: React.ReactNode; className?: string }) {
   return (
     <header className={cn('mb-14 grid gap-6 md:grid-cols-[180px_1fr] md:gap-10', className)}>
-      <div className="label flex items-start gap-3 border-t border-bone/40 pt-3 text-steel">
-        <span className="text-bone">{num}</span>
-        <span>{kicker}</span>
-      </div>
+      <p className="label border-t border-bone/40 pt-3 text-sand" data-num={num}>
+        {kicker}
+      </p>
       <div>
         <h2 className="font-wide worn text-[clamp(32px,4.4vw,64px)] leading-[0.95] text-bone">{title}</h2>
         {children && <div className="mt-6 max-w-[640px] text-[17px] leading-relaxed text-bone/70">{children}</div>}
@@ -58,9 +56,9 @@ export function Strip() {
   return (
     <div aria-hidden="true" className="armour-plate relative overflow-hidden border-y border-black/60">
       <div className="hazard absolute inset-x-0 top-0 h-1.5 opacity-90" />
-      <div className="flex w-max animate-[ticker_45s_linear_infinite] py-5">
+      <div className="flex w-max animate-[ticker_140s_linear_infinite] py-4">
         {row.map((t, i) => (
-          <span key={i} className="font-wide flex items-center gap-10 px-5 text-xl text-bone/90">
+          <span key={i} className="flex items-center gap-10 px-5 text-lg font-semibold text-bone/85">
             {t}
             <span className="size-2 rotate-45 bg-bone/60" />
           </span>
@@ -98,28 +96,36 @@ export function Works() {
             ))}
           </ol>
 
-          <div className="armour-plate relative p-5 md:p-8">
+          <div className="armour-plate relative p-6 md:p-10">
             <Bolts />
-            <div className="label mb-4 flex justify-between text-bone/70">
-              <span>Works board</span>
-              <span>Цех № 3</span>
-            </div>
-            <TextFlippingBoard
-              className="max-w-none rounded-none bg-ink/90 shadow-none md:rounded-none"
-              rows={['', ' HASTINAPUR METALS', '  EST. 65+ YEARS', '', ' T-90  T-72  BMP-2', ' TENDER PRIVATE EXPORT']}
-            />
-            <div className="mt-6 grid grid-cols-3 gap-px bg-black/40 text-center">
-              {[
-                ['Cast', 'Mn steel, bronze'],
-                ['Forged', 'EN19, EN24'],
-                ['Machined', 'To drawing'],
-              ].map(([a, b]) => (
-                <div key={a} className="bg-armour/80 px-3 py-4">
-                  <div className="font-wide text-sm text-bone">{a}</div>
-                  <div className="label mt-1 text-[10px] text-bone/60">{b}</div>
-                </div>
-              ))}
-            </div>
+            <p className="label text-bone/70">What we pour, forge and cut</p>
+            <table className="mt-6 w-full text-left text-[15px]">
+              <thead>
+                <tr className="border-b border-bone/25 text-bone/60">
+                  <th className="label pb-3 font-semibold">Material</th>
+                  <th className="label pb-3 font-semibold">Grades</th>
+                  <th className="label pb-3 font-semibold">Goes into</th>
+                </tr>
+              </thead>
+              <tbody className="text-bone/90">
+                {[
+                  ['Manganese steel', 'IS 276, Hadfield', 'Track links, sprocket rings'],
+                  ['Alloy steel', 'EN19, EN24, EN36', 'Track pins, shafts, hubs'],
+                  ['Spring steel', 'EN45, 60Si7', 'Torsion bars'],
+                  ['Cast steel', 'IS 1030', 'Idler and hull brackets'],
+                  ['Bronze', 'LTB2, PB1', 'Bushes and bearings'],
+                ].map(([m, g, u]) => (
+                  <tr key={m} className="border-b border-black/30 align-top">
+                    <td className="py-3.5 pr-4 font-semibold text-bone">{m}</td>
+                    <td className="py-3.5 pr-4">{g}</td>
+                    <td className="py-3.5 text-bone/75">{u}</td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+            <p className="mt-6 max-w-[420px] text-sm leading-relaxed text-bone/60">
+              Every lot ships with its heat number, chemistry and hardness report. Other grades to the buyer's specification.
+            </p>
             <Stamp className="absolute -right-6 -bottom-10 hidden md:block" />
           </div>
         </div>
@@ -141,16 +147,18 @@ export function Platforms() {
         </SectionHead>
 
         <Tabs value={id} onValueChange={setId}>
-          <TabsList className="grid h-auto w-full grid-cols-2 gap-px rounded-none bg-border p-0 md:grid-cols-4">
+          <TabsList className="grid h-auto! w-full grid-cols-2 gap-px rounded-none bg-border p-0 md:grid-cols-4">
             {platforms.map((x) => (
               <TabsTrigger
                 key={x.id}
                 value={x.id}
                 className="relative h-auto flex-col items-start rounded-none border-0 bg-hull px-5 py-4 text-left data-[state=active]:bg-bone data-[state=active]:text-ink data-[state=active]:shadow-none dark:data-[state=active]:border-transparent dark:data-[state=active]:bg-bone dark:data-[state=active]:text-ink"
               >
-                <span className="font-wide text-xl">{x.name}</span>
-                <span className="label mt-1 opacity-60">{x.service}</span>
-                {x.focus && <span className="label absolute top-3 right-3 bg-heat px-1.5 py-0.5 text-[9px] text-ink">Primary</span>}
+                <span className="font-wide text-lg leading-tight xl:text-xl">{x.name}</span>
+                <span className="label mt-1.5 flex items-center gap-2 font-medium opacity-70">
+                  {x.service}
+                  {x.focus && <span className="text-heat">· main line</span>}
+                </span>
               </TabsTrigger>
             ))}
           </TabsList>
@@ -186,7 +194,7 @@ export function Platforms() {
                 </li>
               ))}
             </ul>
-            <Button asChild className="mt-8 h-11 rounded-none px-5 font-mono text-[11px] tracking-wider uppercase">
+            <Button asChild className="mt-8 h-11 rounded-none px-5 text-[15px] font-semibold">
               <a href="#enquiry" onClick={() => dispatchEvent(new CustomEvent('hmpl:platform', { detail: p.id }))}>
                 Enquire for {p.name}
               </a>
@@ -307,7 +315,7 @@ export function FieldPrints() {
             className={cn('absolute min-h-0 w-64 rounded-none bg-[#ece6d4] p-3 pb-10 md:w-80 max-md:left-[8%]!', p.cls)}
           >
             <img src={p.src} alt={p.cap} draggable={false} className="pointer-events-none relative z-10 aspect-[4/3] w-full object-cover saturate-[.75] sepia-[.2]" />
-            <p className="label absolute bottom-3 left-3 z-10 text-[10px] text-ink/70">
+            <p className="absolute bottom-3 left-3 z-10 text-[12px] font-medium text-ink/70">
               {String(i + 1).padStart(2, '0')} · {p.cap}
             </p>
           </DraggableCardBody>

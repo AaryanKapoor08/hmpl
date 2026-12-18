@@ -4,23 +4,28 @@ import { cn } from '@/lib/utils'
 
 const LINKS = [
   ['#works', 'The works'],
+  ['#xray', 'Inside the T-90'],
   ['#platforms', 'Platforms'],
   ['#products', 'Parts'],
   ['#process', 'Tenders & export'],
-  ['#enquiry', 'Contact'],
 ] as const
 
-export function Mark({ className }: { className?: string }) {
-  // A cast boss with the works initial, like the foundry mark on a casting.
+/** The works mark: "HMPL" painted on a plate, the way vehicle numbers are. */
+export function Brand({ className, size = 'md' }: { className?: string; size?: 'md' | 'lg' }) {
   return (
-    <svg viewBox="0 0 40 40" aria-hidden="true" className={cn('size-9', className)}>
-      <rect x="2" y="2" width="36" height="36" fill="none" stroke="currentColor" strokeWidth="2.5" />
-      <path d="M11 10h6v7.5h6V10h6v20h-6v-7h-6v7h-6Z" fill="currentColor" />
-      <circle cx="6.5" cy="6.5" r="1.4" fill="currentColor" />
-      <circle cx="33.5" cy="6.5" r="1.4" fill="currentColor" />
-      <circle cx="6.5" cy="33.5" r="1.4" fill="currentColor" />
-      <circle cx="33.5" cy="33.5" r="1.4" fill="currentColor" />
-    </svg>
+    <span className={cn('flex items-center gap-3', className)}>
+      <span
+        className={cn(
+          'worn bg-bone font-black leading-none text-ink [font-family:var(--font-display)] [font-variation-settings:"wdth"_62]',
+          size === 'lg' ? 'px-2.5 pt-1.5 pb-1 text-[30px] tracking-[0.06em]' : 'px-2 pt-1 pb-0.5 text-[22px] tracking-[0.06em]',
+        )}
+      >
+        HMPL
+      </span>
+      <span className={cn('leading-tight text-bone', size === 'lg' ? 'text-lg' : 'text-[15px]')}>
+        Hastinapur Metals
+      </span>
+    </span>
   )
 }
 
@@ -38,21 +43,17 @@ export function Nav() {
   return (
     <header className={cn('fixed inset-x-0 top-0 z-50 border-b transition-colors duration-300', solid || open ? 'border-border bg-ink/95 backdrop-blur' : 'border-transparent')}>
       <div className="mx-auto flex h-[68px] max-w-[1400px] items-center justify-between gap-6 px-6 md:px-10">
-        <a href="#top" className="flex items-center gap-3 text-bone" onClick={() => setOpen(false)}>
-          <Mark />
-          <span className="leading-none">
-            <span className="font-wide block text-[15px] tracking-wide">Hastinapur Metals</span>
-            <span className="label mt-1 block text-[9.5px] text-steel">Pvt. Ltd. · Tank parts works</span>
-          </span>
+        <a href="#top" aria-label="Hastinapur Metals, home" onClick={() => setOpen(false)}>
+          <Brand />
         </a>
 
-        <nav aria-label="Main" className="hidden items-center gap-8 lg:flex">
+        <nav aria-label="Main" className="hidden items-center gap-7 lg:flex">
           {LINKS.map(([h, l]) => (
-            <a key={h} href={h} className="label text-bone/70 transition-colors hover:text-bone">
+            <a key={h} href={h} className="text-[15px] text-bone/70 transition-colors hover:text-bone">
               {l}
             </a>
           ))}
-          <Button asChild size="sm" className="h-9 rounded-none px-4 font-mono text-[11px] tracking-wider uppercase">
+          <Button asChild size="sm" className="h-9 rounded-none px-4 text-[14px] font-semibold">
             <a href="#enquiry">Enquiry</a>
           </Button>
         </nav>
@@ -66,8 +67,8 @@ export function Nav() {
 
       {open && (
         <nav aria-label="Mobile" className="border-t border-border px-6 pb-6 lg:hidden">
-          {LINKS.map(([h, l]) => (
-            <a key={h} href={h} onClick={() => setOpen(false)} className="font-wide block border-b border-border py-4 text-lg text-bone">
+          {[...LINKS, ['#enquiry', 'Enquiry'] as const].map(([h, l]) => (
+            <a key={h} href={h} onClick={() => setOpen(false)} className="block border-b border-border py-4 text-lg text-bone">
               {l}
             </a>
           ))}
