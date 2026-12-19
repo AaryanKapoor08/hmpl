@@ -49,8 +49,7 @@ export const ShatterText = forwardRef<ShatterHandle, Props>(function ShatterText
   return (
     <Tag
       ref={root as React.Ref<never>}
-      className={cn('cursor-crosshair select-none', className)}
-      onPointerDown={(e: React.PointerEvent) => blow(e.clientX, e.clientY, 1.2)}
+      className={className}
     >
       <span className="sr-only">{text}</span>
       {text.split(' ').map((word, wi, words) => (

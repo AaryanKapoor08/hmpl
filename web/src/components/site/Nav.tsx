@@ -58,7 +58,7 @@ export function Nav() {
           </Button>
         </nav>
 
-        <button className="lg:hidden" aria-expanded={open} aria-label="Menu" onClick={() => setOpen(!open)} data-no-blast>
+        <button className="lg:hidden" aria-expanded={open} aria-label="Menu" onClick={() => setOpen(!open)}>
           <span className={cn('block h-0.5 w-6 bg-bone transition', open && 'translate-y-2 rotate-45')} />
           <span className={cn('my-1.5 block h-0.5 w-6 bg-bone transition', open && 'opacity-0')} />
           <span className={cn('block h-0.5 w-6 bg-bone transition', open && '-translate-y-2 -rotate-45')} />

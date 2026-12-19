@@ -129,7 +129,6 @@ export function Hero() {
             <p className="hidden text-xs text-steel md:block">T-90A live firing. Footage: Russian Ministry of Defence, CC BY 4.0</p>
             <button
               onClick={toggleSound}
-              data-no-blast
               aria-pressed={sound}
               className="flex items-center gap-2 border border-border px-3 py-2 text-sm text-sand transition-colors hover:border-bone/40 hover:text-bone aria-pressed:bg-bone aria-pressed:text-ink"
             >

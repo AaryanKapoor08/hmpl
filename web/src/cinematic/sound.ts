@@ -80,11 +80,6 @@ export class Sound {
     this.boom(0.8 * scale, 38, 2.8, 0.8 * scale)
   }
 
-  /** small charge: used for click blasts */
-  pop() {
-    this.boom(0.35, 70, 0.6, 0.9)
-  }
-
   dispose() {
     void this.ctx?.close()
     this.ctx = null

@@ -195,7 +195,7 @@ export function Enquiry() {
                   </div>
                   {field('location', 'Delivery location', { placeholder: 'City, state or country' })}
                 </div>
-                <div className="border border-dashed border-input" data-no-blast>
+                <div className="border border-dashed border-input">
                   <FileUpload onChange={(files) => setDrawing(files[0]?.name ?? '')} />
                 </div>
               </fieldset>

@@ -1,4 +1,3 @@
-import { Blast } from '@/components/site/Blast'
 import { Enquiry } from '@/components/site/Enquiry'
 import { Footer } from '@/components/site/Footer'
 import { Hero } from '@/components/site/Hero'
@@ -23,7 +22,6 @@ export default function App() {
         <Enquiry />
       </main>
       <Footer />
-      <Blast />
     </div>
   )
 }

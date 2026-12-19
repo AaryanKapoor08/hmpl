@@ -17,10 +17,9 @@ npm run build
 - `TankTech.tsx` - "The T-90 up close": a side photo of a T-90M marked up like a works
   drawing, with numbered points for the gun, autoloader, armour, sights, engine and the
   running gear we make. It steps through on its own until someone picks a point.
-- `src/cinematic/` - particle effects for click blasts and synthesised sound (off by
-  default).
-- `src/components/site/` - page sections. `Blast.tsx` sets off a small charge on every
-  click; `ShatterText.tsx` is the headline that gets blown apart.
+- `src/cinematic/` - synthesised gun sound (off by default).
+- `src/components/site/` - page sections. `ShatterText.tsx` is the headline that
+  shakes apart when the tank fires.
 - `src/components/ui/` - shadcn/ui components, plus Aceternity UI's file upload,
   and draggable cards, restyled to the site palette.
 - `src/data/content.ts` - all copy, platforms and the product catalogue. Items marked
