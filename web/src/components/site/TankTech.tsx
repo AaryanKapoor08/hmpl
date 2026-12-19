@@ -105,6 +105,7 @@ export function TankTech() {
   const [active, setActive] = useState(0)
   const [auto, setAuto] = useState(true)
   const stage = useRef<HTMLDivElement>(null)
+  const scroller = useRef<HTMLDivElement>(null)
 
   // step through on its own while in view, until someone picks a point
   useEffect(() => {
@@ -127,6 +128,14 @@ export function TankTech() {
   const f = FEATURES[active]
   const left = f.x / W < 0.55
 
+  // on a phone the drawing is wider than the screen: keep the active point in view
+  useEffect(() => {
+    const sc = scroller.current
+    if (!sc || sc.scrollWidth <= sc.clientWidth) return
+    const x = (FEATURES[active].x / W) * sc.scrollWidth - sc.clientWidth / 2
+    sc.scrollTo({ left: Math.max(0, x), behavior: 'smooth' })
+  }, [active])
+
   return (
     <section id="tank" className="relative overflow-hidden border-y border-border bg-[#0d0e0b] py-28 md:py-36">
       <Wrap>
@@ -138,8 +147,9 @@ export function TankTech() {
         </SectionHead>
       </Wrap>
 
-      <div className="mx-auto max-w-[1400px] px-6 md:px-10">
-        <div ref={stage} className="relative isolate aspect-[1440/520] w-full overflow-hidden border border-border">
+      <div className="mx-auto max-w-[1400px] md:px-10">
+        <div ref={scroller} className="overflow-x-auto px-6 [scrollbar-width:none] md:overflow-visible md:px-0 [&::-webkit-scrollbar]:hidden">
+        <div ref={stage} className="relative isolate aspect-[1440/520] w-full min-w-[780px] overflow-hidden border border-border md:min-w-0">
           <img
             src="media/t90m-side.jpg"
             alt="T-90M tank seen from the side, with numbered points on its main features"
@@ -198,8 +208,10 @@ export function TankTech() {
             </p>
           </div>
         </div>
+        </div>
+        <p className="mt-2 px-6 text-xs text-steel md:hidden">Swipe the drawing to see the whole tank.</p>
 
-        <div className="mt-10 grid gap-10 lg:grid-cols-[1fr_1.1fr]">
+        <div className="mt-10 grid gap-10 px-6 md:px-0 lg:grid-cols-[1fr_1.1fr]">
           <ol className="grid grid-cols-1 border-t border-border sm:grid-cols-2">
             {FEATURES.map((x, i) => (
               <li key={x.n}>
@@ -218,7 +230,7 @@ export function TankTech() {
             ))}
           </ol>
 
-          <div key={f.n} className="animate-[rise_.35s_ease_both]">
+          <div key={f.n} className="order-first min-h-[300px] animate-[rise_.35s_ease_both] lg:order-none lg:min-h-0">
             <p className="font-wide text-[clamp(28px,3.4vw,44px)] leading-none text-bone">
               {f.figure} <span className="text-lg font-semibold tracking-normal normal-case [font-family:var(--font-sans)] [font-variation-settings:normal] text-bone/60">{f.unit}</span>
             </p>

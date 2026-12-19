@@ -2,6 +2,7 @@ import { useEffect, useRef, useState } from 'react'
 import { ArrowRight, Volume2, VolumeX } from 'lucide-react'
 import { sfx } from '@/cinematic/sound'
 import { Button } from '@/components/ui/button'
+import { LoopVideo } from './LoopVideo'
 import { ShatterText, type ShatterHandle } from './ShatterText'
 
 /*
@@ -21,12 +22,10 @@ export function Hero() {
   const [sound, setSound] = useState(false)
 
   useEffect(() => {
-    const v = video.current!
-    if (matchMedia('(prefers-reduced-motion: reduce)').matches) {
-      v.pause()
-      v.currentTime = 1.2
-      return
-    }
+    const v = video.current
+    // the film still plays (it has a pause button), but the headline and page
+    // don't shake for people who asked for less motion
+    if (!v || matchMedia('(prefers-reduced-motion: reduce)').matches) return
     let last = 0
     let raf = 0
     const shot = (big: boolean) => {
@@ -55,12 +54,7 @@ export function Hero() {
       raf = requestAnimationFrame(tick)
     }
     raf = requestAnimationFrame(tick)
-    const io = new IntersectionObserver(([e]) => (e.isIntersecting ? void v.play().catch(() => {}) : v.pause()))
-    io.observe(v)
-    return () => {
-      cancelAnimationFrame(raf)
-      io.disconnect()
-    }
+    return () => cancelAnimationFrame(raf)
   }, [])
 
   const toggleSound = () => {
@@ -71,26 +65,23 @@ export function Hero() {
 
   return (
     <section ref={section} id="top" className="relative isolate flex min-h-svh flex-col overflow-hidden bg-ink md:h-svh md:min-h-[680px]">
-      <video
+      <LoopVideo
         ref={video}
-        autoPlay
-        muted
-        loop
-        playsInline
-        preload="auto"
+        eager
         poster="media/hero-t90.jpg"
-        aria-hidden="true"
+        sources={[
+          { src: 'media/hero-t90-720.mp4', media: '(max-width: 900px)' },
+          { src: 'media/hero-t90.mp4' },
+        ]}
         className="absolute top-0 right-0 -z-20 h-[58svh] w-full object-cover brightness-[.78] contrast-[1.12] saturate-[.55] sepia-[.32] md:h-full md:object-[65%_center]"
-      >
-        <source src="media/hero-t90.webm" type="video/webm" />
-        <source src="media/hero-t90.mp4" type="video/mp4" />
-      </video>
+        buttonClassName="absolute top-20 right-5 z-10 md:top-24 md:right-10"
+      />
       {/* the footage fades into the ground on the left, where the copy sits */}
       <div className="pointer-events-none absolute inset-0 -z-10 bg-[linear-gradient(0deg,#0b0c09_0%,#0b0c09_42%,rgba(11,12,9,0)_68%),linear-gradient(180deg,rgba(11,12,9,.75)_0%,rgba(11,12,9,0)_16%)] md:bg-[linear-gradient(90deg,#0b0c09_0%,#0b0c09_28%,rgba(11,12,9,.6)_48%,rgba(11,12,9,0)_68%),linear-gradient(0deg,#0b0c09_0%,rgba(11,12,9,0)_30%),linear-gradient(180deg,rgba(11,12,9,.7)_0%,rgba(11,12,9,0)_18%)]" />
 
       <div className="mx-auto flex w-full max-w-[1400px] flex-1 flex-col justify-end px-6 pt-[44svh] pb-10 md:px-10 md:pt-28">
         <div className="max-w-[860px]">
-          <h1 className="font-wide text-[clamp(38px,5.4vw,92px)] leading-[0.94] text-bone">
+          <h1 className="font-wide text-[clamp(36px,5.4vw,92px)] max-sm:[font-variation-settings:'wdth'_100] leading-[0.94] text-bone">
             <ShatterText ref={line1} text="Parts for the" className="block" charClassName="worn" />
             <ShatterText ref={line2} text="T-90 & T-72" className="block text-sand" charClassName="worn" />
           </h1>

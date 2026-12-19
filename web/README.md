@@ -13,7 +13,11 @@ npm run build
 - Hero - real footage of a T-90A on the range (`public/media/hero-t90.*`, an 8.6 s
   loop cut from a Russian MoD clip, CC BY 4.0). `Hero.tsx` knocks the headline about
   on each shot. Cut points: driving at camera 0-2.6 s, turret traverse, shots at 5.3 s
-  and 7.47 s.
+  and 7.47 s. Phones get `hero-t90-720.mp4` (1.6 MB), wider screens `hero-t90.mp4`.
+- `LoopVideo.tsx` - every background film goes through this. It plays only while on
+  screen, loads only when near, resumes after the app comes back, waits for a touch if
+  autoplay is refused (iOS Low Power Mode), unsticks a frozen decoder, and has a pause
+  button. Films are H.264 MP4 with keyframes every second and no audio track.
 - `TankTech.tsx` - "The T-90 up close": a side photo of a T-90M marked up like a works
   drawing, with numbered points for the gun, autoloader, armour, sights, engine and the
   running gear we make. It steps through on its own until someone picks a point.

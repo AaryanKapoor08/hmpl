@@ -22,6 +22,11 @@ export const DraggableCardBody = ({
   const mouseY = useMotionValue(0);
   const cardRef = useRef<HTMLDivElement>(null);
   const controls = useAnimationControls();
+  // On touch screens a card that drags both ways eats every swipe and the page
+  // can't scroll over it. Sideways-only leaves vertical swipes to the page.
+  const [touch] = useState(
+    () => typeof window !== "undefined" && window.matchMedia("(pointer: coarse)").matches,
+  );
   const [constraints, setConstraints] = useState({
     top: 0,
     left: 0,
@@ -29,7 +34,7 @@ export const DraggableCardBody = ({
     bottom: 0,
   });
 
-  // physics biatch
+  // spring physics for the tilt
   const velocityX = useVelocity(mouseX);
   const velocityY = useVelocity(mouseY);
 
@@ -107,7 +112,7 @@ export const DraggableCardBody = ({
   return (
     <motion.div
       ref={cardRef}
-      drag
+      drag={touch ? "x" : true}
       dragConstraints={constraints}
       onDragStart={() => {
         document.body.style.cursor = "grabbing";
